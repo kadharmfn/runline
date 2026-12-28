@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Agent trace: Fix the failing checkout test">
+<defs><pattern id="rl-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f43f5e" opacity="0.85"/><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-width="2" opacity="0.5"/></pattern><pattern id="rl-cancel" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#94a3b8" opacity="0.35"/><line x1="0" y1="0" x2="0" y2="6" stroke="#94a3b8" stroke-width="2" opacity="0.7"/></pattern><marker id="rl-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b7280"/></marker></defs>
+<rect width="960" height="364" fill="#ffffff"/>
+<text x="8" y="22" font-size="15" font-weight="600" fill="#111827">Fix the failing checkout test</text>
+<line x1="332" x2="332" y1="58" y2="352" stroke="#eef0f3"/>
+<text x="332" y="51" font-size="11" fill="#6b7280" text-anchor="middle">0ms</text>
+<line x1="486" x2="486" y1="58" y2="352" stroke="#eef0f3"/>
+<text x="486" y="51" font-size="11" fill="#6b7280" text-anchor="middle">20s</text>
+<line x1="640.1" x2="640.1" y1="58" y2="352" stroke="#eef0f3"/>
+<text x="640.1" y="51" font-size="11" fill="#6b7280" text-anchor="middle">40s</text>
+<line x1="794.1" x2="794.1" y1="58" y2="352" stroke="#eef0f3"/>
+<text x="794.1" y="51" font-size="11" fill="#6b7280" text-anchor="middle">1m 0s</text>
+<g><title>think: Read the error before touching code</title>
+<rect x="6" y="70.5" width="58" height="19" rx="5" fill="#8b5cf6" opacity="0.14"/>
+<text x="35" y="84" font-size="10.5" font-weight="600" fill="#8b5cf6" text-anchor="middle">think</text>
+<text x="72" y="84.5" font-size="12.5" fill="#111827" font-weight="500">Read the error before touching code</text>
+<g opacity="1">
+<rect x="332" y="72" width="4.6" height="16" rx="4" fill="#8b5cf6" stroke="none" stroke-width="1"/>
+</g>
+<text x="343.6" y="84" font-size="11" fill="#6b7280">600ms · 3.0k→90</text>
+</g>
+<g><title>tool: read_file(checkout.test.ts)</title>
+<rect x="6" y="102.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="116" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="116.5" font-size="12.5" fill="#111827" font-weight="500">read_file(checkout.test.ts)</text>
+<g opacity="1">
+<rect x="336.6" y="104" width="3" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="345.2" y="116" font-size="11" fill="#6b7280">200ms</text>
+</g>
+<g><title>tool: read_file(cart.ts)</title>
+<rect x="6" y="134.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="148" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="148.5" font-size="12.5" fill="#111827" font-weight="500">read_file(cart.ts)</text>
+<g opacity="1">
+<rect x="338.2" y="136" width="3" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="346.7" y="148" font-size="11" fill="#6b7280">200ms</text>
+</g>
+<g><title>tool: run_tests(checkout)</title>
+<rect x="6" y="166.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="180" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="180.5" font-size="12.5" fill="#f43f5e" font-weight="500">run_tests(checkout)</text>
+<g opacity="1">
+<rect x="339.7" y="168" width="65.5" height="16" rx="4" fill="url(#rl-hatch)" stroke="none" stroke-width="1"/>
+</g>
+<text x="339.7" y="165" font-size="9.5" font-weight="700" fill="#f43f5e">ERROR</text>
+<text x="412.2" y="180" font-size="11" fill="#6b7280">8.5s</text>
+</g>
+<g><title>llm: Find the cause</title>
+<rect x="6" y="198.5" width="58" height="19" rx="5" fill="#3b82f6" opacity="0.14"/>
+<text x="35" y="212" font-size="10.5" font-weight="600" fill="#3b82f6" text-anchor="middle">llm</text>
+<text x="72" y="212.5" font-size="12.5" fill="#111827" font-weight="500">Find the cause</text>
+<g opacity="1">
+<rect x="405.2" y="200" width="18.4" height="16" rx="4" fill="#3b82f6" stroke="none" stroke-width="1"/>
+</g>
+<text x="430.6" y="212" font-size="11" fill="#6b7280">2.4s · 14k→600</text>
+</g>
+<g><title>tool: edit_file(cart.ts)</title>
+<rect x="6" y="230.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="244" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="244.5" font-size="12.5" fill="#111827" font-weight="500">edit_file(cart.ts)</text>
+<g opacity="1">
+<rect x="423.6" y="232" width="3" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="433" y="244" font-size="11" fill="#6b7280">300ms</text>
+</g>
+<g><title>tool: run_tests(checkout)</title>
+<rect x="6" y="262.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="276" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="276.5" font-size="12.5" fill="#111827" font-weight="500">run_tests(checkout)</text>
+<g opacity="1">
+<rect x="426" y="264" width="62.3" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="495.3" y="276" font-size="11" fill="#6b7280">8.1s</text>
+</g>
+<g><title>human: Approve the diff</title>
+<rect x="6" y="294.5" width="58" height="19" rx="5" fill="#f97316" opacity="0.14"/>
+<text x="35" y="308" font-size="10.5" font-weight="600" fill="#f97316" text-anchor="middle">human</text>
+<text x="72" y="308.5" font-size="12.5" fill="#111827" font-weight="500">Approve the diff</text>
+<g opacity="1">
+<rect x="488.3" y="296" width="346.6" height="16" rx="4" fill="#f97316" stroke="none" stroke-width="1"/>
+</g>
+<text x="841.9" y="308" font-size="11" fill="#6b7280">45s</text>
+</g>
+<g><title>answer: Fixed: discount ran before tax</title>
+<rect x="6" y="326.5" width="58" height="19" rx="5" fill="#10b981" opacity="0.14"/>
+<text x="35" y="340" font-size="10.5" font-weight="600" fill="#10b981" text-anchor="middle">answer</text>
+<text x="72" y="340.5" font-size="12.5" fill="#111827" font-weight="500">Fixed: discount ran before tax</text>
+<g opacity="1">
+<rect x="834.9" y="328" width="3.1" height="16" rx="4" fill="#10b981" stroke="none" stroke-width="1"/>
+</g>
+<text x="845" y="340" font-size="11" fill="#6b7280">400ms</text>
+</g>
+</svg>

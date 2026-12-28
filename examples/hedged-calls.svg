@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="428" viewBox="0 0 960 428" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Agent trace: Summarise a long PDF">
+<defs><pattern id="rl-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f43f5e" opacity="0.85"/><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-width="2" opacity="0.5"/></pattern><pattern id="rl-cancel" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#94a3b8" opacity="0.35"/><line x1="0" y1="0" x2="0" y2="6" stroke="#94a3b8" stroke-width="2" opacity="0.7"/></pattern><marker id="rl-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b7280"/></marker></defs>
+<rect width="960" height="428" fill="#ffffff"/>
+<text x="8" y="22" font-size="15" font-weight="600" fill="#111827">Summarise a long PDF</text>
+<line x1="332" x2="332" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="332" y="51" font-size="11" fill="#6b7280" text-anchor="middle">0ms</text>
+<line x1="417" x2="417" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="417" y="51" font-size="11" fill="#6b7280" text-anchor="middle">2.0s</text>
+<line x1="502.1" x2="502.1" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="502.1" y="51" font-size="11" fill="#6b7280" text-anchor="middle">4.0s</text>
+<line x1="587.1" x2="587.1" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="587.1" y="51" font-size="11" fill="#6b7280" text-anchor="middle">6.0s</text>
+<line x1="672.2" x2="672.2" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="672.2" y="51" font-size="11" fill="#6b7280" text-anchor="middle">8.0s</text>
+<line x1="757.2" x2="757.2" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="757.2" y="51" font-size="11" fill="#6b7280" text-anchor="middle">10s</text>
+<g><title>tool: upload(report.pdf)</title>
+<rect x="6" y="70.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="84" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="84.5" font-size="12.5" fill="#111827" font-weight="500">upload(report.pdf)</text>
+<g opacity="1">
+<rect x="332" y="72" width="46.8" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="385.8" y="84" font-size="11" fill="#6b7280">1.1s</text>
+</g>
+<g><title>tool: extract_text(report.pdf)</title>
+<rect x="6" y="102.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="116" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="116.5" font-size="12.5" fill="#111827">extract_text(report.pdf)</text>
+<g opacity="0.42">
+<rect x="378.8" y="104" width="102" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="487.8" y="116" font-size="11" fill="#6b7280">2.4s</text>
+</g>
+<g><title>tool: extract_tables(report.pdf)</title>
+<rect x="6" y="134.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="148" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="148.5" font-size="12.5" fill="#111827">extract_tables(report.pdf)</text>
+<g opacity="0.42">
+<rect x="378.8" y="136" width="136" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="521.8" y="148" font-size="11" fill="#6b7280">3.2s</text>
+</g>
+<g><title>tool: poll(ocr_job)</title>
+<rect x="6" y="166.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="35" y="180" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="72" y="180.5" font-size="12.5" fill="#111827" font-weight="500">poll(ocr_job)</text>
+<g opacity="1">
+<rect x="378.8" y="168" width="127.5" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+<line x1="400.1" x2="400.1" y1="168" y2="184" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="421.3" x2="421.3" y1="168" y2="184" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="442.6" x2="442.6" y1="168" y2="184" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="463.8" x2="463.8" y1="168" y2="184" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="485.1" x2="485.1" y1="168" y2="184" stroke="#ffffff" stroke-width="1.5"/>
+</g>
+<text x="513.3" y="180" font-size="11" fill="#6b7280">3.0s · ×6</text>
+</g>
+<g><title>race: Hedge the summary across two models</title>
+<rect x="6" y="198.5" width="58" height="19" rx="5" fill="#eab308" opacity="0.14"/>
+<text x="35" y="212" font-size="10.5" font-weight="600" fill="#eab308" text-anchor="middle">race</text>
+<text x="72" y="212.5" font-size="12.5" fill="#111827">Hedge the summary across two models</text>
+<path d="M506.3,215 v-9 H770 v9" fill="none" stroke="#eab308" stroke-width="1.6" opacity="1"/>
+<path d="M512.3,199 l-4,7 h4 l-3,7 l8,-9 h-4 l3,-5 z" fill="#eab308"/>
+<text x="777" y="212" font-size="11" fill="#6b7280">6.2s</text>
+</g>
+<g><title>llm: Long-context model</title>
+<line x1="11" x2="17" y1="240" y2="240" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="230.5" width="58" height="19" rx="5" fill="#3b82f6" opacity="0.14"/>
+<text x="49" y="244" font-size="10.5" font-weight="600" fill="#3b82f6" text-anchor="middle">llm</text>
+<text x="86" y="244.5" font-size="12.5" fill="#6b7280" text-decoration="line-through">Long-context model</text>
+<g opacity="0.8">
+<rect x="506.3" y="232" width="263.7" height="16" rx="4" fill="url(#rl-cancel)" stroke="#94a3b8" stroke-width="1"/>
+<path d="M767,236 l6,8 m0,-8 l-6,8" stroke="#6b7280" stroke-width="1.5"/>
+</g>
+<text x="506.3" y="229" font-size="9.5" font-weight="700" fill="#6b7280">CANCELLED</text>
+<text x="777" y="244" font-size="11" fill="#6b7280">6.2s · 120k→900</text>
+</g>
+<g><title>llm: Fast model on chunks</title>
+<line x1="11" x2="17" y1="272" y2="272" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="262.5" width="58" height="19" rx="5" fill="#3b82f6" opacity="0.14"/>
+<text x="49" y="276" font-size="10.5" font-weight="600" fill="#3b82f6" text-anchor="middle">llm</text>
+<text x="86" y="276.5" font-size="12.5" fill="#111827" font-weight="500">Fast model on chunks</text>
+<g opacity="1">
+<rect x="506.3" y="264" width="263.7" height="16" rx="4" fill="#3b82f6" stroke="none" stroke-width="1"/>
+<text x="766" y="276" font-size="10" text-anchor="end" fill="#fff" font-weight="700">★</text>
+</g>
+<text x="777" y="276" font-size="11" fill="#6b7280">6.2s · 118k→850</text>
+</g>
+<g><title>group: Check the summary</title>
+<rect x="6" y="294.5" width="58" height="19" rx="5" fill="#94a3b8" opacity="0.14"/>
+<text x="35" y="308" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="middle">group</text>
+<text x="72" y="308.5" font-size="12.5" fill="#111827">Check the summary</text>
+<rect x="770" y="296" width="59.5" height="16" rx="4" fill="#94a3b8" opacity="0.12"/>
+<rect x="770" y="296" width="59.5" height="16" rx="4" fill="none" stroke="#94a3b8" stroke-width="1.2" opacity="1" stroke-dasharray="4 3"/>
+<text x="836.5" y="308" font-size="11" fill="#6b7280">1.4s</text>
+</g>
+<g><title>llm: Find claims without a source</title>
+<line x1="11" x2="17" y1="336" y2="336" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="326.5" width="58" height="19" rx="5" fill="#3b82f6" opacity="0.14"/>
+<text x="49" y="340" font-size="10.5" font-weight="600" fill="#3b82f6" text-anchor="middle">llm</text>
+<text x="86" y="340.5" font-size="12.5" fill="#111827" font-weight="500">Find claims without a source</text>
+<g opacity="1">
+<rect x="770" y="328" width="59.5" height="16" rx="4" fill="#3b82f6" stroke="none" stroke-width="1"/>
+</g>
+<text x="836.5" y="340" font-size="11" fill="#6b7280">1.4s · 3.0k→200</text>
+</g>
+<g><title>guard: Numbers match the tables</title>
+<line x1="11" x2="17" y1="368" y2="368" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="358.5" width="58" height="19" rx="5" fill="#64748b" opacity="0.14"/>
+<text x="49" y="372" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">guard</text>
+<text x="86" y="372.5" font-size="12.5" fill="#111827">Numbers match the tables</text>
+<g opacity="0.42">
+<rect x="770" y="360" width="12.7" height="16" rx="4" fill="#64748b" stroke="none" stroke-width="1"/>
+</g>
+<text x="789.7" y="372" font-size="11" fill="#6b7280">300ms</text>
+</g>
+<g><title>answer: Two-page summary</title>
+<rect x="6" y="390.5" width="58" height="19" rx="5" fill="#10b981" opacity="0.14"/>
+<text x="35" y="404" font-size="10.5" font-weight="600" fill="#10b981" text-anchor="middle">answer</text>
+<text x="72" y="404.5" font-size="12.5" fill="#111827" font-weight="500">Two-page summary</text>
+<g opacity="1">
+<rect x="829.5" y="392" width="8.5" height="16" rx="4" fill="#10b981" stroke="none" stroke-width="1"/>
+</g>
+<text x="845" y="404" font-size="11" fill="#6b7280">200ms</text>
+</g>
+<path d="M378.8,88 C378.8,112 378.8,112 378.8,136" fill="none" stroke="#6b7280" stroke-width="1.2" opacity="0.85" marker-end="url(#rl-arrow)"/>
+<path d="M378.8,88 C378.8,128 378.8,128 378.8,168" fill="none" stroke="#6b7280" stroke-width="1.2" opacity="0.85" marker-end="url(#rl-arrow)"/>
+<path d="M480.8,120 C480.8,160 506.3,160 506.3,200" fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.35" marker-end="url(#rl-arrow)"/>
+<path d="M506.3,184 C506.3,192 506.3,192 506.3,200" fill="none" stroke="#6b7280" stroke-width="1.2" opacity="0.85" marker-end="url(#rl-arrow)"/>
+<path d="M514.8,152 C514.8,256 770,256 770,360" fill="none" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.35" marker-end="url(#rl-arrow)"/>
+</svg>

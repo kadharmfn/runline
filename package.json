@@ -1,0 +1,42 @@
+{
+  "name": "@kadhar/runline",
+  "version": "0.2.0",
+  "description": "Runline: a small text language for AI agent runs. Write what an agent did; get a timeline with the critical path, tokens and cost.",
+  "keywords": ["ai", "agents", "llm", "trace", "diagram", "timeline", "critical-path", "observability", "dsl"],
+  "homepage": "https://kadhar.dev/tools/agent-trace",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kadharmfn/runline.git"
+  },
+  "bugs": "https://github.com/kadharmfn/runline/issues",
+  "license": "MIT",
+  "author": "Kadharmoideen Fadurudeen",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "runline": "./dist/cli.js"
+  },
+  "files": ["dist", "SPEC.md"],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "examples": "for f in examples/*.rl; do node src/cli.ts \"$f\"; done",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
