@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="428" viewBox="0 0 960 428" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Agent trace: Travel planner">
+<defs><pattern id="rl-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f43f5e" opacity="0.85"/><line x1="0" y1="0" x2="0" y2="6" stroke="#fff" stroke-width="2" opacity="0.5"/></pattern><pattern id="rl-cancel" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#94a3b8" opacity="0.35"/><line x1="0" y1="0" x2="0" y2="6" stroke="#94a3b8" stroke-width="2" opacity="0.7"/></pattern><marker id="rl-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b7280"/></marker></defs>
+<rect width="960" height="428" fill="#ffffff"/>
+<text x="8" y="22" font-size="15" font-weight="600" fill="#111827">Travel planner</text>
+<line x1="332" x2="332" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="332" y="51" font-size="11" fill="#6b7280" text-anchor="middle">0ms</text>
+<line x1="440.4" x2="440.4" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="440.4" y="51" font-size="11" fill="#6b7280" text-anchor="middle">2.0s</text>
+<line x1="548.7" x2="548.7" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="548.7" y="51" font-size="11" fill="#6b7280" text-anchor="middle">4.0s</text>
+<line x1="657.1" x2="657.1" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="657.1" y="51" font-size="11" fill="#6b7280" text-anchor="middle">6.0s</text>
+<line x1="765.4" x2="765.4" y1="58" y2="416" stroke="#eef0f3"/>
+<text x="765.4" y="51" font-size="11" fill="#6b7280" text-anchor="middle">8.0s</text>
+<g><title>llm: Model call</title>
+<rect x="6" y="70.5" width="58" height="19" rx="5" fill="#3b82f6" opacity="0.14"/>
+<text x="35" y="84" font-size="10.5" font-weight="600" fill="#3b82f6" text-anchor="middle">llm</text>
+<text x="72" y="84.5" font-size="12.5" fill="#111827" font-weight="500">Model call</text>
+<g opacity="1">
+<rect x="332" y="72" width="69.3" height="16" rx="4" fill="#3b82f6" stroke="none" stroke-width="1"/>
+</g>
+<text x="408.3" y="84" font-size="11" fill="#6b7280">1.3s · 2.1k→180</text>
+</g>
+<g><title>parallel: in parallel</title>
+<rect x="6" y="102.5" width="58" height="19" rx="5" fill="#94a3b8" opacity="0.14"/>
+<text x="35" y="116" font-size="10.5" font-weight="600" fill="#94a3b8" text-anchor="middle">parallel</text>
+<text x="72" y="116.5" font-size="12.5" fill="#111827">in parallel</text>
+<path d="M401.3,119 v-9 H595.3 v9" fill="none" stroke="#6b7280" stroke-width="1.6" opacity="1"/>
+<text x="602.3" y="116" font-size="11" fill="#6b7280">3.6s</text>
+</g>
+<g><title>tool: search_flights()</title>
+<line x1="11" x2="17" y1="144" y2="144" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="134.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="49" y="148" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="86" y="148.5" font-size="12.5" fill="#111827">search_flights()</text>
+<g opacity="0.42">
+<rect x="401.3" y="136" width="117.6" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="525.9" y="148" font-size="11" fill="#6b7280">2.2s</text>
+</g>
+<g><title>tool: search_hotels()</title>
+<line x1="11" x2="17" y1="176" y2="176" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="166.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="49" y="180" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="86" y="180.5" font-size="12.5" fill="#111827">search_hotels()</text>
+<g opacity="0.42">
+<rect x="401.3" y="168" width="70.5" height="16" rx="4" fill="#14b8a6" stroke="none" stroke-width="1"/>
+</g>
+<text x="478.8" y="180" font-size="11" fill="#6b7280">1.3s</text>
+</g>
+<g><title>tool: get_weather()</title>
+<line x1="11" x2="17" y1="208" y2="208" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="198.5" width="58" height="19" rx="5" fill="#14b8a6" opacity="0.14"/>
+<text x="49" y="212" font-size="10.5" font-weight="600" fill="#14b8a6" text-anchor="middle">tool</text>
+<text x="86" y="212.5" font-size="12.5" fill="#f43f5e" font-weight="500">get_weather()</text>
+<g opacity="1">
+<rect x="401.3" y="200" width="162.6" height="16" rx="4" fill="url(#rl-hatch)" stroke="none" stroke-width="1"/>
+</g>
+<text x="401.3" y="197" font-size="9.5" font-weight="700" fill="#f43f5e">ERROR</text>
+<text x="570.9" y="212" font-size="11" fill="#6b7280">3.0s</text>
+</g>
+<g><title>retry: retry get_weather()</title>
+<line x1="25" x2="31" y1="240" y2="240" stroke="#6b7280" opacity="0.5"/>
+<rect x="34" y="230.5" width="58" height="19" rx="5" fill="#f59e0b" opacity="0.14"/>
+<text x="63" y="244" font-size="10.5" font-weight="600" fill="#f59e0b" text-anchor="middle">retry</text>
+<text x="100" y="244.5" font-size="12.5" fill="#111827" font-weight="500">retry get_weather()</text>
+<g opacity="1">
+<rect x="563.9" y="232" width="31.4" height="16" rx="4" fill="#f59e0b" stroke="none" stroke-width="1"/>
+<path d="M557.9,211 v26 h4" fill="none" stroke="#f59e0b" stroke-width="1.4"/>
+</g>
+<text x="602.3" y="244" font-size="11" fill="#6b7280">580ms</text>
+</g>
+<g><title>agent: Budget checker</title>
+<rect x="6" y="262.5" width="58" height="19" rx="5" fill="#6366f1" opacity="0.14"/>
+<text x="35" y="276" font-size="10.5" font-weight="600" fill="#6366f1" text-anchor="middle">agent</text>
+<text x="72" y="276.5" font-size="12.5" fill="#111827">Budget checker</text>
+<rect x="595.3" y="264" width="104" height="16" rx="4" fill="#6366f1" opacity="0.18"/>
+<rect x="595.3" y="264" width="104" height="16" rx="4" fill="none" stroke="#6366f1" stroke-width="1.2" opacity="1"/>
+<text x="706.3" y="276" font-size="11" fill="#6b7280">1.9s</text>
+</g>
+<g><title>retrieve: Embed the query</title>
+<line x1="11" x2="17" y1="304" y2="304" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="294.5" width="58" height="19" rx="5" fill="#06b6d4" opacity="0.14"/>
+<text x="49" y="308" font-size="10.5" font-weight="600" fill="#06b6d4" text-anchor="middle">retrieve</text>
+<text x="86" y="308.5" font-size="12.5" fill="#111827">Embed the query</text>
+<g opacity="0.42">
+<rect x="595.3" y="296" width="9.7" height="16" rx="4" fill="#06b6d4" stroke="none" stroke-width="1"/>
+</g>
+<text x="612" y="308" font-size="11" fill="#6b7280">180ms</text>
+</g>
+<g><title>llm: Model call</title>
+<line x1="11" x2="17" y1="336" y2="336" stroke="#6b7280" opacity="0.5"/>
+<rect x="20" y="326.5" width="58" height="19" rx="5" fill="#3b82f6" opacity="0.14"/>
+<text x="49" y="340" font-size="10.5" font-weight="600" fill="#3b82f6" text-anchor="middle">llm</text>
+<text x="86" y="340.5" font-size="12.5" fill="#111827">Model call</text>
+<g opacity="0.42">
+<rect x="605" y="328" width="92.7" height="16" rx="4" fill="#3b82f6" stroke="none" stroke-width="1"/>
+</g>
+<text x="704.7" y="340" font-size="11" fill="#6b7280">1.7s · 3.9k→240</text>
+</g>
+<g><title>wait: untraced</title>
+<rect x="6" y="358.5" width="58" height="19" rx="5" fill="#a8a29e" opacity="0.14"/>
+<text x="35" y="372" font-size="10.5" font-weight="600" fill="#a8a29e" text-anchor="middle">wait</text>
+<text x="72" y="372.5" font-size="12.5" fill="#111827" font-weight="500">untraced</text>
+<g opacity="1">
+<rect x="699.3" y="360" width="24.4" height="16" rx="4" fill="none" stroke="#a8a29e" stroke-width="1.5" stroke-dasharray="3 2"/>
+</g>
+<text x="730.7" y="372" font-size="11" fill="#6b7280">450ms</text>
+</g>
+<g><title>llm: Model call</title>
+<rect x="6" y="390.5" width="58" height="19" rx="5" fill="#3b82f6" opacity="0.14"/>
+<text x="35" y="404" font-size="10.5" font-weight="600" fill="#3b82f6" text-anchor="middle">llm</text>
+<text x="72" y="404.5" font-size="12.5" fill="#111827" font-weight="500">Model call</text>
+<g opacity="1">
+<rect x="723.7" y="392" width="114.3" height="16" rx="4" fill="#3b82f6" stroke="none" stroke-width="1"/>
+</g>
+<text x="845" y="404" font-size="11" fill="#6b7280">2.1s · 6.2k→520</text>
+</g>
+</svg>

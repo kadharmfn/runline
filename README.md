@@ -1,6 +1,8 @@
+<p align="center"><img src="assets/hero.png" alt="Runline: a few lines of text on the left become an agent trace timeline on the right, with a timeout, a retry and the critical path" width="100%"></p>
+
 # Runline
 
-**A small text language for AI agent runs.** Write down what an agent did, one step per line. Runline works out when each step ran and draws the run as a timeline, with the critical path, tokens, cost and the moments that went wrong.
+**Trace diagrams you can write.** Runline is a small text language for AI agent runs. Write down what an agent did, one step per line. Runline works out when each step ran and draws the run as a timeline, with the critical path, tokens, cost and the moments that went wrong.
 
 ![A Runline diagram of a support agent](examples/support-agent.svg)
 
@@ -38,6 +40,44 @@ npm install github:kadharmfn/runline
 ```
 
 Needs Node 22.18 or later. No runtime dependencies.
+
+## Use it with AI tools
+
+Most people will write Runline by asking an AI tool to. The repo ships a **Claude skill** that teaches the language, checks the file with the command line tool and explains the result, leading with the critical path.
+
+**Claude Code**, as a plugin:
+
+```
+/plugin marketplace add kadharmfn/runline
+/plugin install runline@runline
+```
+
+Or copy [`skills/runline`](skills/runline) into `~/.claude/skills/` (for you) or `.claude/skills/` (for a project).
+
+**Claude apps**: download [`skills/runline`](skills/runline) as a zip and add it under Settings, Capabilities, Skills.
+
+**Other coding agents**: point them at [`skills/runline/SKILL.md`](skills/runline/SKILL.md). It's plain Markdown.
+
+Then ask things like:
+
+- "Draw this agent's run as a Runline diagram and tell me what's slowing it down."
+- "Turn trace.json into Runline and keep only the steps that matter."
+- "Sketch what this pipeline would cost per run with Haiku instead of Sonnet."
+
+## From a recorded trace
+
+`runline convert` turns an OpenTelemetry trace (OTLP JSON) into Runline. It reads the [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) most agent frameworks emit, so model calls, tool calls, sub-agents, tokens and errors come through:
+
+```sh
+npx runline convert trace.json -o run.rl --min 5ms
+```
+
+Overlapping spans become `parallel`, spans with children become `agent` or `group`, a failed call followed by the same call becomes a `retry`, and untraced time becomes a `wait`. The result is a starting point: rename steps and drop the noise. See [examples/otel](examples/otel) for a trace and what it turns into.
+
+```ts
+import { fromOtel } from "@kadhar/runline"
+const text = fromOtel(otlpJson, { minDuration: 5 })
+```
 
 ## Use it
 

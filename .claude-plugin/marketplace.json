@@ -1,0 +1,11 @@
+{
+  "name": "runline",
+  "owner": { "name": "Kadharmoideen Fadurudeen" },
+  "plugins": [
+    {
+      "name": "runline",
+      "source": "./",
+      "description": "Write, draw and explain AI agent runs with Runline."
+    }
+  ]
+}

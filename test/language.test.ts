@@ -154,3 +154,12 @@ test("svg escapes text", () => {
   assert.ok(!svg.includes("<b>"))
   assert.match(svg, /x &lt; y/)
 })
+
+test("the skill's Runline snippets parse", () => {
+  for (const file of ["SKILL.md", "examples.md"]) {
+    const text = readFileSync(new URL(`../skills/runline/${file}`, import.meta.url), "utf8")
+    const blocks = [...text.matchAll(/^```(\w*)\n([\s\S]*?)^```/gm)].filter((m) => !m[1]).map((m) => m[2]).filter((b) => /^run "/m.test(b))
+    assert.ok(blocks.length > 0, file)
+    for (const block of blocks) parseRunline(block)
+  }
+})

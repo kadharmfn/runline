@@ -7,14 +7,19 @@
  *   runline run.rl --stdout        prints the SVG
  *   runline run.rl --summary       prints run time, cost and insights
  *   cat run.rl | runline - --stdout
+ *   runline convert trace.json     turns an OpenTelemetry trace into trace.rl
  */
 import { readFileSync, writeFileSync } from "node:fs"
 import { RunlineError, VERSION, formatMs, formatTokens, parseRunline, summarize } from "./language.ts"
 import { renderSvg } from "./svg.ts"
+import { fromOtel } from "./otel.ts"
 
 const HELP = `runline ${VERSION}: draw AI agent runs from text
 
 Usage: runline <file.rl | -> [options]
+       runline convert <trace.json | -> [-o run.rl] [--min 5ms] [--gap 100ms]
+
+Convert turns an OpenTelemetry trace (OTLP JSON) into Runline text.
 
 Options:
   -o, --out <file>   where to write the SVG (default: <file>.svg)
@@ -36,7 +41,7 @@ if (args.includes("-v") || args.includes("--version")) {
   process.exit(0)
 }
 
-const takesValue = ["-o", "--out", "--width"]
+const takesValue = ["-o", "--out", "--width", "--min", "--gap"]
 const value = (...names: string[]) => {
   const i = args.findIndex((a) => names.includes(a))
   return i >= 0 ? args[i + 1] : undefined
@@ -45,6 +50,36 @@ const input = args.find((a, i) => (a === "-" || !a.startsWith("-")) && !takesVal
 if (!input) {
   process.stderr.write("runline: give a .rl file, or - to read from stdin\n")
   process.exit(1)
+}
+
+if (args[0] === "convert") {
+  const file = args.slice(1).find((a, i, rest) => (a === "-" || !a.startsWith("-")) && !takesValue.includes(rest[i - 1]))
+  if (!file) {
+    process.stderr.write("runline convert: give an OTLP JSON file, or - to read from stdin\n")
+    process.exit(1)
+  }
+  const toMs = (v?: string) => (v === undefined ? undefined : /^\d+(\.\d+)?$/.test(v) ? Number(v) : parseDurationArg(v))
+  try {
+    const text = fromOtel(readFileSync(file === "-" ? 0 : file, "utf8"), { minDuration: toMs(value("--min")), minGap: toMs(value("--gap")) })
+    const out = value("-o", "--out")
+    if (out) {
+      writeFileSync(out, text)
+      process.stderr.write(`runline: wrote ${out}\n`)
+    } else process.stdout.write(text)
+  } catch (error) {
+    process.stderr.write(`runline convert: ${(error as Error).message}\n`)
+    process.exit(2)
+  }
+  process.exit(0)
+}
+
+function parseDurationArg(v: string) {
+  const m = /^(\d+(?:\.\d+)?)(ms|s|m)$/.exec(v)
+  if (!m) {
+    process.stderr.write(`runline: "${v}" isn't a time like 5ms or 1s\n`)
+    process.exit(1)
+  }
+  return Number(m[1]) * { ms: 1, s: 1000, m: 60000 }[m[2] as "ms" | "s" | "m"]
 }
 
 const source = readFileSync(input === "-" ? 0 : input, "utf8")

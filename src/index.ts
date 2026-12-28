@@ -21,3 +21,4 @@ export {
   type Summary,
 } from "./language.ts"
 export { renderSvg, valueText, KIND_COLOR, type SvgOptions } from "./svg.ts"
+export { fromOtel, type OtelOptions } from "./otel.ts"
