@@ -1,6 +1,6 @@
 {
   "name": "@kadhar/runline",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Runline: a small text language for AI agent runs. Write what an agent did; get a timeline with the critical path, tokens and cost.",
   "keywords": ["ai", "agents", "llm", "trace", "diagram", "timeline", "critical-path", "observability", "dsl"],
   "homepage": "https://kadhar.dev/tools/agent-trace",

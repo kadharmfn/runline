@@ -1,6 +1,6 @@
 {
   "name": "runline",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Write, draw and explain AI agent runs with Runline: timelines with the critical path, tokens and cost, from text or OpenTelemetry traces.",
   "author": { "name": "Kadharmoideen Fadurudeen" },
   "homepage": "https://kadhar.dev/tools/agent-trace",

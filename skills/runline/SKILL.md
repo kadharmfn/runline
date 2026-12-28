@@ -13,8 +13,8 @@ Runline describes one run of an AI agent as text. You write the steps in order w
 2. **Write the `.rl` file** using the language below. Keep it short: 5 to 20 steps. Merge spans nobody needs to see, and name steps for what they did ("Search flights"), not how ("POST /v2/search").
 3. **Check and draw it** with the command line tool:
    ```sh
-   npx -y github:kadharmfn/runline run.rl --summary   # errors name the line; prints run time, cost, insights
-   npx -y github:kadharmfn/runline run.rl             # writes run.svg
+   npx -y github:kadharmfn/runline#v0.2.1 run.rl --summary   # errors name the line; prints run time, cost, insights
+   npx -y github:kadharmfn/runline#v0.2.1 run.rl             # writes run.svg
    ```
    If it reports an error, fix that line and run it again. Without a shell, check the text against the rules below and give the user the editor link.
 4. **Explain the run**, leading with the critical path: what decided the run time, what would make it faster, and what wouldn't (steps off the path). Use the insights from `--summary`. Don't claim savings the diagram doesn't show.
@@ -73,7 +73,7 @@ answer   "Reply"                    0.2s
 OpenTelemetry traces (OTLP JSON, including GenAI semantic conventions from most agent frameworks, Langfuse, Phoenix and Logfire exports) convert directly:
 
 ```sh
-npx -y github:kadharmfn/runline convert trace.json -o run.rl --min 5ms
+npx -y github:kadharmfn/runline#v0.2.1 convert trace.json -o run.rl --min 5ms
 ```
 
 Overlapping spans become `parallel`, spans with children become `agent` or `group`, a failed call followed by the same call becomes a `retry`, and untraced time becomes `wait "untraced"`. Then tidy the result: rename steps, drop noise, add `cost=` if you know prices.
