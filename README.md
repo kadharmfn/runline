@@ -36,7 +36,7 @@ Runline is the missing middle: something you can **write**. Sketch a run before 
 ## Install
 
 ```sh
-npm install github:kadharmfn/runline#v0.2.1
+npm install github:kadharmfn/runline#v0.2.2
 ```
 
 Needs Node 22.18 or later. No runtime dependencies.

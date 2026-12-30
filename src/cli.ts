@@ -14,7 +14,12 @@ import { RunlineError, VERSION, formatMs, formatTokens, parseRunline, summarize 
 import { renderSvg } from "./svg.ts"
 import { fromOtel } from "./otel.ts"
 
-const HELP = `runline ${VERSION}: draw AI agent runs from text
+// The package version, read from package.json so it can't drift from the
+// release. src/cli.ts and dist/cli.js both sit one folder below it.
+// VERSION from the language is the version of the Runline language itself.
+const PACKAGE_VERSION: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version
+
+const HELP = `runline ${PACKAGE_VERSION}: draw AI agent runs from text
 
 Usage: runline <file.rl | -> [options]
        runline convert <trace.json | -> [-o run.rl] [--min 5ms] [--gap 100ms]
@@ -27,7 +32,7 @@ Options:
   --summary          print run time, tokens, cost and insights
   --dark             dark colours
   --width <px>       width of the SVG (default 960)
-  -v, --version      print the version
+  -v, --version      print the package and language versions
   -h, --help         show this help
 `
 
@@ -37,7 +42,7 @@ if (!args.length || args.includes("-h") || args.includes("--help")) {
   process.exit(args.length ? 0 : 1)
 }
 if (args.includes("-v") || args.includes("--version")) {
-  process.stdout.write(VERSION + "\n")
+  process.stdout.write(`runline ${PACKAGE_VERSION} (language ${VERSION})\n`)
   process.exit(0)
 }
 

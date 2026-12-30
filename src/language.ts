@@ -18,6 +18,7 @@
  * easy to write by hand or to emit from an agent framework.
  */
 
+/** The version of the Runline language. The package has its own version. */
 export const VERSION = "0.2.0"
 
 /** Steps that do work of their own and take time. */
